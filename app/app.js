@@ -598,4 +598,5 @@ P.cinf = () => {
     return `<button class="fila" ${f.i ? `onclick="ir('ver','${f.i.id}')"` : ''}><span class="ic ${colTipo((f.i?.datos || f.a)?.tipo)}">${icTipo((f.i?.datos || f.a)?.tipo)}</span><span class="t"><b>${esc(f.empresa)}</b><small>${esc(usuario(f.u).nombre)}${admin ? ' · ' + usuario(f.u).area.replace('Higiene · ', '') : ''} · ${f.num} · ${diaDe(f.cuando)}</small></span><span class="chip ${at ? 'no' : e[2] === 'info' ? 'az' : e[2]}">${at ? 'Atrasado' : e[1]}</span></button>`; }).join('')}</div>` : '<div class="vacio-t vidrio">Nada con estos filtros.</div>'}` });
 };
 
-document.addEventListener('DOMContentLoaded', () => { S = cargar(); render(); });
+// al abrir siempre sale la portada; lo que iba a medio llenar se retoma desde el inicio («Seguir donde iba»)
+document.addEventListener('DOMContentLoaded', () => { S = cargar(); S.u = null; S.p = 'entrar'; render(); });
